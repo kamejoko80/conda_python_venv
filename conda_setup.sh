@@ -84,15 +84,24 @@ echo "Environment  : $ENV_NAME"
 echo "Python       : $PY_VERSION"
 echo "========================================"
 
-# Create SETENV.sh
-cat <<EOF > SETENV.sh
+# Create ACTIVATE.sh
+cat <<EOF > ACTIVATE.sh
 #!/bin/bash
 source \$(pwd)/conda_env/bin/activate
 conda activate $ENV_NAME
 EOF
 
-chmod +x SETENV.sh
+chmod +x ACTIVATE.sh
 
-echo "SETENV.sh has been created."
-echo "Use: source SETENV.sh"
+# Create DEACTIVATE.sh
+cat <<EOF > DEACTIVATE.sh
+#!/bin/bash
+conda deactivate
+source conda_env/bin/deactivate
+EOF
+
+chmod +x DEACTIVATE.sh
+
+echo "ACTIVATE.sh has been created."
+echo "Use: source ACTIVATE.sh"
 
